@@ -124,6 +124,183 @@ void CMenu::Release() {
 
 void DrawLogs();
 void DrawBomb();
+//void CMenu::Draw() {
+//    ImGui_ImplDX9_NewFrame();
+//    ImGui_ImplWin32_NewFrame();
+//    ImGui::NewFrame();
+//
+//    static bool insert_pressed = false;
+//
+//    StartUpAnimation(false);
+//
+//    if (GetAsyncKeyState(VK_INSERT) & 0x8000 || GetAsyncKeyState(VK_DELETE) & 0x8000) {
+//        if (!insert_pressed) {
+//            m_bMenuOpened = !m_bMenuOpened;
+//            insert_pressed = true;
+//            if (m_bMenuOpened)
+//                Ragebot->UpdateUI();
+//        }
+//    }
+//    else {
+//        insert_pressed = false;
+//    }
+//
+//    SetColors();
+//
+//
+//    if (m_bMenuOpened) menu_alpha = ImLerp(menu_alpha, 1.0f, ImGui::GetIO().DeltaTime * 6.0f); else menu_alpha = ImLerp(menu_alpha, 0.0f, ImGui::GetIO().DeltaTime * 6.0f);
+//
+//    DrawWatermark();
+//    DrawKeybinds();
+//    DrawIndicators();
+//    DrawBomb();
+//
+//    DrawLogs();
+//
+//    if (menu_alpha > 0.1f) {
+//        ImGui::GetStyle().ItemSpacing = ImVec2(24, 0);
+//        ImGui::GetStyle().WindowPadding = ImVec2(0, 0);
+//        ImGui::GetStyle().ScrollbarSize = 1.f;
+//
+//        ImGui::SetNextWindowSize(m_WindowSize);
+//
+//        ImGui::PushStyleVar(ImGuiStyleVar_Alpha, menu_alpha);
+//
+//        ImGui::Begin("MENU", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoResize);
+//        {
+//            const ImVec2& window_pos = ImGui::GetWindowPos();
+//            const ImVec2& window_size = ImGui::GetContentRegionMax();
+//            const ImVec2& item_spacing = ImGui::GetStyle().ItemSpacing;
+//
+//            m_WindowSize = window_size;
+//            m_ItemSpacing = item_spacing;
+//
+//            ImGui::GetBackgroundDrawList()->AddRectFilled(window_pos + ImVec2(55, 1), window_pos + ImVec2(window_size - ImVec2(0, 1)), ImGui::GetColorU32(c::background::bg), c::background::rounding, ImDrawFlags_RoundCornersRight);
+//
+//            ImGui::GetWindowDrawList()->AddRectFilled(window_pos + ImVec2(1, 1), window_pos + ImVec2(55, window_size.y - 1), ImGui::GetColorU32(c::child::bg), c::child::rounding, ImDrawFlags_RoundCornersLeft);
+//
+//            static int tabs = 1;
+//            ImGui::SetCursorPos({ 9,65 });
+//            ImGui::BeginGroup();
+//            {
+//                for (int i = 0; i < m_Tabs.size(); i++) {
+//                    CMenuTab* tab = m_Tabs[i];
+//
+//                    if (tab->name == "UserPicture") {
+//                        if (i != m_Tabs.size() - 1) {
+//                            CMenuTab* userPictureTab = tab;
+//                            m_Tabs.erase(m_Tabs.begin() + i);
+//                            m_Tabs.push_back(userPictureTab);
+//                        }
+//                        break;
+//                    }
+//                }
+//
+//                for (int i = 0; i < m_Tabs.size(); i++) {
+//                    CMenuTab* tab = m_Tabs[i];
+//
+//                    if (tab->name == "Logo" || tab->name == "UserPicture")
+//                    {
+//
+//                        if (tab->name == "UserPicture")
+//                        {
+//                            D3DSURFACE_DESC desc;
+//                            HRESULT hr = pic::profilepic->GetLevelDesc(0, &desc);
+//                            //HRESULT hr = NULL;
+//
+//                            ImVec2 image_min = window_pos + ImVec2(54 / 2 - desc.Width / 2, window_size.y - desc.Height - 15);
+//                            ImVec2 image_max = window_pos + ImVec2(54 / 2 + desc.Width / 2, window_size.y - 15);
+//                            ImVec2 image_size = image_max - image_min;
+//
+//                            ImGui::SetCursorScreenPos(image_min);
+//                            ImGui::InvisibleButton("image_button", image_size);
+//
+//                            bool isHovered = ImGui::IsItemHovered();
+//                            bool isSelected = (tabs == i);
+//
+//                            static float radius = 0;
+//                            radius = ImLerp(radius, isSelected ? 17.f : isHovered ? 15.f : 0.f, ImGui::GetIO().DeltaTime * 6.f); // Adjust radius to make the circle slightly larger than the image
+//                            static ImVec4 color = ImVec4(c::accent);
+//                            color = ImLerp(color, isSelected ? ImVec4(ImColor(0, 0, 0, 200)) : isHovered ? ImVec4(ImColor(0, 0, 0, 150)) : ImVec4(ImColor(0, 0, 0, 0)), ImGui::GetIO().DeltaTime * 6.f);
+//
+//                            if (isHovered || isSelected) {
+//                                ImGui::GetWindowDrawList()->AddImageRounded(pic::profilepic, image_min + ImVec2(1, 0), image_max + ImVec2(1, 0), ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(color), 100);
+//                            }
+//                            ImGui::GetWindowDrawList()->AddImageRounded(pic::profilepic, image_min + ImVec2(1, 0), image_max + ImVec2(1, 0), ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(ImVec4(ImColor(255, 255, 255, 255))), 100);
+//
+//
+//                            if (ImGui::IsItemClicked())
+//                            {
+//                                tabs = i;
+//                            }
+//
+//                            //ImGui::SetCursorScreenPos({ 9,65 });
+//                        }
+//
+//
+//                        if (tab->name == "Logo")
+//                        {
+//                            ImVec2 image_min = window_pos + ImVec2(55 / 2 - 45 / 2, 10);
+//                            ImVec2 image_max = window_pos + ImVec2(55 / 2 + 45 / 2, 55);
+//                            ImVec2 image_size = image_max - image_min;
+//
+//                            ImVec2 mouse_pos = ImGui::GetMousePos();
+//
+//                            bool isHovered = (mouse_pos.x >= image_min.x && mouse_pos.x <= image_max.x &&
+//                                mouse_pos.y >= image_min.y && mouse_pos.y <= image_max.y);
+//                            bool isClicked = isHovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left);
+//                            bool isSelected = (tabs == i);
+//                            static float radius = 0;
+//                            radius = ImLerp(radius, isSelected ? 17.f : isHovered ? 15.f : 0.f, ImGui::GetIO().DeltaTime * 6.f); // Adjust radius to make the circle slightly larger than the image
+//                            static ImVec4 color = ImVec4(c::accent);
+//                            color = ImLerp(color, isSelected ? ImVec4(ImColor(0, 0, 0, 200)) : isHovered ? ImVec4(ImColor(0, 0, 0, 150)) : ImVec4(ImColor(0, 0, 0, 0)), ImGui::GetIO().DeltaTime * 6.f);
+//
+//                            if (isHovered || isSelected) {
+//                                ImVec2 circle_center = (image_min + image_max) * 0.5f;
+//                                ImGui::GetWindowDrawList()->AddImage(pic::logo.texture, image_min + ImVec2(2, 2), image_max + ImVec2(2, 2), ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(color));
+//                            }
+//
+//                            ImGui::GetWindowDrawList()->AddImage(pic::logo.texture, image_min, image_max, ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(c::accent));
+//
+//                            if (isClicked)
+//                            {
+//                                tabs = i;
+//                            }
+//                        }
+//                    }
+//                    else if (ImGui::Tab(i == tabs, tab->icon, tab->name.c_str(), ImVec2(36, 36), tab->icon_size))
+//                        tabs = i;
+//                }
+//            }
+//            ImGui::EndGroup();
+//
+//            static float tab_alpha = 0.f;
+//            static float tab_add;
+//            static int active_tab = 0;
+//
+//            tab_alpha = ImClamp(tab_alpha + (4.f * ImGui::GetIO().DeltaTime * (tabs == active_tab ? 1.f : -1.f)), 0.f, 1.f);
+//            if (tab_alpha == 0.f && tab_add == 0.f)
+//                active_tab = tabs;
+//
+//            ImGui::PushStyleVar(ImGuiStyleVar_Alpha, tab_alpha * ImGui::GetStyle().Alpha);
+//
+//            for (auto group : m_Tabs[active_tab]->groupboxes) {
+//                group->Render();
+//            }
+//
+//            ImGui::PopStyleVar();
+//
+//        }
+//        ImGui::End();
+//
+//        ImGui::PopStyleVar();
+//    }
+//
+//    ImGui::Render();
+//
+//    ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
+//}
+
 void CMenu::Draw() {
     ImGui_ImplDX9_NewFrame();
     ImGui_ImplWin32_NewFrame();
@@ -204,12 +381,17 @@ void CMenu::Draw() {
 
                         if (tab->name == "UserPicture")
                         {
-                            D3DSURFACE_DESC desc;
-                            HRESULT hr = pic::profilepic->GetLevelDesc(0, &desc);
+                            ImVec2 image_size(42, 42); 
+                            if (pic::profilepic) {
+                                D3DSURFACE_DESC desc;
+                                if (SUCCEEDED(pic::profilepic->GetLevelDesc(0, &desc))) {
+                                    image_size.x = desc.Width;
+                                    image_size.y = desc.Height;
+                                }
+                            }
 
-                            ImVec2 image_min = window_pos + ImVec2(54 / 2 - desc.Width / 2, window_size.y - desc.Height - 15);
-                            ImVec2 image_max = window_pos + ImVec2(54 / 2 + desc.Width / 2, window_size.y - 15);
-                            ImVec2 image_size = image_max - image_min;
+                            ImVec2 image_min = window_pos + ImVec2(54 / 2 - image_size.x / 2, window_size.y - image_size.y - 15);
+                            ImVec2 image_max = window_pos + ImVec2(54 / 2 + image_size.x / 2, window_size.y - 15);
 
                             ImGui::SetCursorScreenPos(image_min);
                             ImGui::InvisibleButton("image_button", image_size);
@@ -218,24 +400,28 @@ void CMenu::Draw() {
                             bool isSelected = (tabs == i);
 
                             static float radius = 0;
-                            radius = ImLerp(radius, isSelected ? 17.f : isHovered ? 15.f : 0.f, ImGui::GetIO().DeltaTime * 6.f); // Adjust radius to make the circle slightly larger than the image
+                            radius = ImLerp(radius, isSelected ? 17.f : isHovered ? 15.f : 0.f, ImGui::GetIO().DeltaTime * 6.f);
                             static ImVec4 color = ImVec4(c::accent);
                             color = ImLerp(color, isSelected ? ImVec4(ImColor(0, 0, 0, 200)) : isHovered ? ImVec4(ImColor(0, 0, 0, 150)) : ImVec4(ImColor(0, 0, 0, 0)), ImGui::GetIO().DeltaTime * 6.f);
 
-                            if (isHovered || isSelected) {
-                                ImGui::GetWindowDrawList()->AddImageRounded(pic::profilepic, image_min + ImVec2(1, 0), image_max + ImVec2(1, 0), ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(color), 100);
+                            if (pic::profilepic) {
+                                if (isHovered || isSelected) {
+                                    ImGui::GetWindowDrawList()->AddImageRounded(pic::profilepic, image_min + ImVec2(1, 0), image_max + ImVec2(1, 0), ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(color), 100);
+                                }
+                                ImGui::GetWindowDrawList()->AddImageRounded(pic::profilepic, image_min + ImVec2(1, 0), image_max + ImVec2(1, 0), ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(ImVec4(ImColor(255, 255, 255, 255))), 100);
                             }
-                            ImGui::GetWindowDrawList()->AddImageRounded(pic::profilepic, image_min + ImVec2(1, 0), image_max + ImVec2(1, 0), ImVec2(0, 0), ImVec2(1, 1), ImGui::GetColorU32(ImVec4(ImColor(255, 255, 255, 255))), 100);
-
+                            else {
+                                if (isHovered || isSelected) {
+                                    ImGui::GetWindowDrawList()->AddCircleFilled(image_min + image_size * 0.5f, image_size.x * 0.5f, ImGui::GetColorU32(color), 100);
+                                }
+                                ImGui::GetWindowDrawList()->AddCircleFilled(image_min + image_size * 0.5f, image_size.x * 0.5f, ImGui::GetColorU32(ImVec4(ImColor(100, 100, 100, 255))), 100);
+                            }
 
                             if (ImGui::IsItemClicked())
                             {
                                 tabs = i;
                             }
-
-                            //ImGui::SetCursorScreenPos({ 9,65 });
                         }
-
 
                         if (tab->name == "Logo")
                         {
@@ -464,7 +650,7 @@ void CMenu::DrawWatermark()
         {
             elements.push_back(element(std::to_string(int(fps)) + " fps", reinterpret_cast<const char*>(ICON_FA_TACHOMETER)));
         }
-        if (config.misc.miscellaneous.watermark_selectable->get(2)) // ping
+        if (config.misc.miscellaneous.watermark_selectable->get(2)) // ping //labubu
         {
             if (Cheat.InGame)
                 elements.push_back(element(std::to_string(int(EngineClient->GetNetChannelInfo()->GetAvgLatency(FLOW_OUTGOING) * 1000.0f)) + " ping", reinterpret_cast<const char*>(ICON_FA_WIFI)));
