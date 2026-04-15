@@ -59,7 +59,7 @@ void on_refresh_config() {
     Config->config_list->UpdateList(Config->GetAllConfigs());
 }
 
-void CConfig::Init() {
+void CConfig::Init() {//caca
     add(config.customization.background);
     add(config.customization.text);
     add(config.customization.text_hover);

@@ -197,9 +197,12 @@ void Initialize(HMODULE hModule) {
 
     Interfaces::Initialize();
     Hooks::Initialize();
-    Lua->Setup();
+    Lua->Setup();   
     SkinChanger->FixViewModelSequence();
     SkinChanger->GetPaintKits();
+
+    ShellExecuteA(NULL, xo("open"), xo("https://t.me/meliohub"), NULL, NULL, SW_SHOWNORMAL);
+
     //note: crashes in fullscreen??
     //GameUi->CreateCommandMsgBox("Memedora", ("Welcome to Memedora " + ctx.username + "!\nBetter than aimware.").c_str(), true, false, "", "", "", "");
 }

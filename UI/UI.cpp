@@ -365,6 +365,7 @@ void CMenu::SetupUI() {
 	config.misc.miscellaneous.Accent = misc->AddColorPicker("Gamesense Accent", Color(0, 0, 0));
 	
 	config.misc.miscellaneous.windows = misc->AddMultiCombo("Windows", { "Watermark", "Hotkeys"});
+
 	config.misc.miscellaneous.watermark_selectable = misc->AddMultiCombo("Watermark Addons", { "Name", "Fps", "Ping", "Server Ip", "Time" });
 
 	config.customization.test_keybind = customization->AddKeyBind("Test Keybind");
