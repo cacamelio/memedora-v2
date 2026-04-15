@@ -27,7 +27,7 @@ struct Ctx_t {
 
 	Vector camera_postion;
 	int uid = 0;
-	std::string username = "lavonas";
+	std::string username = "t.me/meliohub";
 	std::string version = " [nightly]";
 	CUserCmd* cmd = nullptr;
 	bool send_packet = true;

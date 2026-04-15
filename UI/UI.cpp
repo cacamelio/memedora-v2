@@ -50,6 +50,8 @@ void CMenu::SetupUI() {
 	CLabel* Scout = credits->AddLabel("Scout 'dev/lead dev' ");
 	CLabel* Mk = credits->AddLabel("Masterking 'ui/imgui' ");
 	CLabel* Kxrol1s = credits->AddLabel("Kxrol1s 'ui/ui.x' ");
+	CLabel* cacamelio = credits->AddLabel(" cacamelio - simply best ");
+	CLabel* cacamelio_link = credits->AddLabel(" t.me/meliohub ");
 
 	customization->AddCheckBox("Test Checkbox");
 	customization->AddSliderInt("Test Slider", 0, 10, 5);
